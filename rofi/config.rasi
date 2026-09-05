@@ -1,0 +1,104 @@
+configuration {
+  display-drun: "Applications";
+  display-window: "Windows";
+  drun-display-format: "{icon} {name}";
+  font: "Iosevka 11";
+  modi: "window,run,drun";
+  show-icons: true;
+}
+@theme "/usr/share/rofi/themes/material.rasi"
+* {
+	base00: #263238;
+	base01: #2E3C43;
+	base02: #314549;
+	base03: #546E7A;
+	base04: #B2CCD6;
+	base05: #EEFFFF;
+	base06: #EEFFFF;
+	base07: #FFFFFF;
+	base08: #F07178;
+	base09: #F78C6C;
+	base0A: #FFCB6B;
+	base0B: #C3E88D;
+	base0C: #89DDFF;
+	base0D: #82AAFF;
+	base0E: #C792EA;
+	base0F: #FF5370;
+        b-radius: 8px;
+
+	/*base0D: #00BCD4;*/
+
+	spacing: 0;
+	background-color: #1e1e2e;
+	background-alt-color: #1e1e2e;
+}
+
+window {
+	transparency: "real";
+	background-color: #263238CC; /*base00 + CC (80% opacity)*/
+        border-radius: @b-radius;
+}
+
+mainbox {
+	children: [inputbar, message, mode-switcher, listview];
+	spacing: 30px;
+	padding: 30px 0;
+	border: 1px;
+        border-radius: 8px;
+	border-color: #8ba5c7;
+}
+
+inputbar {
+	padding: 0 30px;
+}
+prompt {
+	text-color: #8ba5c7;
+}
+textbox-prompt-colon {
+	expand: false;
+	str: ":";
+	margin: 0 1ch 0 0;
+	text-color: #8ba5c7;
+}
+mode-switcher, message {
+	border: 1px 0;
+	border-color: transparent;
+	border-radius: 8px;
+	margin: 0 10 0 10 px;
+}
+button {
+	border: 0px;
+}
+button, textbox {
+	background-color: rgba(139, 165, 199, 0.17);
+}
+button selected {
+	background-color: rgba(139, 165, 199, 0.35);
+}
+scrollbar {
+	background-color: rgba(139, 165, 199, 0.17);
+	handle-color: rgba(139, 165, 199, 0.30);
+	border-color: transparent;
+	border-radius: 8px;
+}
+element {
+	padding: 5px;
+	spacing: 5px;
+	highlight: bold underline;
+	children: [element-icon, element-text];
+}
+element-text, element-icon {
+	background-color: inherit;
+	text-color: inherit;
+	foreground-color: inherit;
+}
+element normal {
+	background-color: transparent;
+}
+element selected {
+	background-color: #444D63;
+	border-radius: 8px;
+}
+element-icon {
+	size: 3ch;
+}
