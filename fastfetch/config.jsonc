@@ -135,7 +135,8 @@
     {
     "type": "media",
     "key": "│ └󰝚",
-    "keyColor": "#8ba5c7"
+    "keyColor": "#8ba5c7",
+	"format": "{artist} - {title}"
     },
     "break",
     ]
