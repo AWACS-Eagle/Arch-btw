@@ -1,42 +1,35 @@
 {
+  "layer": "bottom",
+//  "margin-top": 10,
+//  "margin-left": 400,
+//  "margin-right": 400,
   "modules-left": [
     "ext/workspaces",
     "custom/sep",
-    "dwl/window#layout",
-    "custom/sep",
-    "dwl/window#title"
+    "mango/layout"
+//    "dwl/window#layout",
+//    "dwl/window#title"
   ],
   "modules-right": [
     "custom/sep",
-    "battery",
-    "custom/sep",
-    "network",
-    "custom/sep",
-    "cpu",
-    "custom/sep",
     "memory",
     "custom/sep",
-    "disk",
+    "custom/brag",
     "custom/sep",
     "clock",
-    "custom/sep",
-    "tray"
+    "custom/sep"
   ],
 
   "clock": {
-    "format-alt": "{:%Y-%m-%d}"
-  },
-  "cpu": {
-    "format": "CPU: {usage}%",
-    "tooltip": false
+    "format": "{:%d-%a %H:%M}"
   },
   "memory": {
-    "format": "Mem: {used}GiB"
+    "format": "RAM: {percentage}%",
+    "interval": 1
   },
-  "disk": {
-    "interval": 60,
-    "path": "/",
-    "format": "Disk: {free}"
+  "custom/brag": {
+      "format": "Arch-btw {}",
+      "exec": "uname -r | cut -d- -f1"
   },
   "battery": {
     "states": {
@@ -55,18 +48,34 @@
     "format-disconnected": "Disconnected ⚠"
   },
   "ext/workspaces": {
-    "format": "{icon}",
+    "format": "<span font_family='JetBrains Mono Nerd Font Mono' font_size='20pt'>{icon}</span>",
     "ignore-hidden": false,
     "on-click": "activate",
-    "sort-by-id": true
+    "format-icons": {
+	"1": "",
+	"2": "",
+	"3": "󰕼",
+	"4": "",
+	"5": "󰙯",
+	"6": "",
+	"7": "󰂩",
+	"8": "",
+	"9": "󰣇"
+    }
   },
-  "dwl/tags": {
-    "num-tags": 9
-  },
+//  "dwl/tags": {
+//    "num-tags": 5
+//  },
   "dwl/window#layout": {
     "format": "[{layout}]"
   },
+  "mango/layout": {
+    "format": "[{layout}]"
+  },
   "dwl/window#title": {
+    "format": "{title}"
+  },
+  "dwl/window": {
     "format": "{title}"
   },
   "custom/sep": {

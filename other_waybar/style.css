@@ -4,41 +4,57 @@
 @define-color red   #f7768e; 
 @define-color grn   #9ece6a; 
 @define-color ylw   #e0af68; 
-@define-color blu   #7aa2f7; 
+@define-color liblu #7aa2f7; 
+@define-color blu   #6dade3; 
 @define-color mag   #ad8ee6; 
 @define-color cyn   #0db9d7; 
 @define-color brblk #444b6a; 
-@define-color white #ffffff; 
+@define-color white #ffffff;
+@define-color ace_blue #8ba5c7;
+@define-color storm_bg #24283b;
 
 * {
-    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-family: "ACES04", monospace;
     font-size: 16px;
-    font-weight: bold;
+    min-height: 28px;
+    border-radius: 8px;
 }
 
 window#waybar {
-    background-color: @bg;
+    background-color: rgba(26, 27, 38, 0.99);
     color: @fg;
+    border-radius: 8px;
 }
 
+.modules-center {
+    background: @bg;
+    border-radius: 8px;
+}
+.modules-right {
+    background: @bg;
+    border-radius: 8px;
+}
+.modules-left {
+    background: @bg;
+    border-radius: 8px;
+}
 #workspaces button {
     padding: 0 6px;
-    color: @cyn;
+    color: @ace_blue;
     background: transparent;
     border-bottom: 3px solid @bg;
 }
 #workspaces button.active {
-    color: @cyn;
-    border-bottom: 3px solid @mag;
+    color: @liblu;
+    border-bottom: 3px solid @liblu;
 }
 #workspaces button.hidden {
-    color: @white;
+    color: rgba(139, 165, 199, 0.68);
 }
 #workspaces button.hidden.active {
     color: @cyn;
-    border-bottom: 3px solid @mag;
+    border-bottom: 3px solid @liblu;
 }
-
 #workspaces button.urgent {
     background-color: @red;
 }
@@ -55,9 +71,11 @@ button:hover {
 #memory,
 #disk,
 #network,
-#tray {
+#tray
+#mango-layout {
     padding: 0 8px;
     color: @white;
+    background: transparent;
 }
 
 #custom-sep {
@@ -65,33 +83,33 @@ button:hover {
 }
 
 #clock {
-    color: @cyn;
-    border-bottom: 4px solid @cyn;
+    color: @liblu;
+    border-bottom: 3px solid @liblu;
 }
 
 #battery {
     color: @blu;
-    border-bottom: 4px solid @blu;
+    border-bottom: 3px solid @blu;
 }
 
 #disk {
     color: @ylw;
-    border-bottom: 4px solid @ylw;
+    border-bottom: 3px solid @ylw;
 }
 
 #memory {
-    color: @mag;
-    border-bottom: 4px solid @mag;
+    color: @liblu;
+    border-bottom: 3px solid @liblu;
 }
 
 #cpu {
     color: @grn;
-    border-bottom: 4px solid @grn;
+    border-bottom: 3px solid @grn;
 }
 
 #network {
     color: @red;
-    border-bottom: 4px solid @red;
+    border-bottom: 3px solid @red;
 }
 
 #network.disconnected {
@@ -100,5 +118,12 @@ button:hover {
 
 #tray {
     background-color: #2980b9;
+}
+#custom-brag {
+    color: @liblu;
+    border-bottom: 3px solid @liblu;
+}
+#dwl-window {
+    color: @ace_blue;
 }
 
