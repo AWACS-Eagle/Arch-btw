@@ -48,21 +48,23 @@ local colors = {
 -- The number of tags is deduced from the size of this table (up to a max of 12).
 -- The default is 9. To use more, add entries here and uncomment the matching
 -- keybinds for tags 10-12 further down in this file.
--- local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9" }
+local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9" }
 -- local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12" } -- Example of 12 tags
-local tags = { "", "󰓓", "󰕼", "", "" } -- Example of nerd font icon tags
+--
+-- local tags = { "", "󰓓", "󰕼", "", "󰟿", "", "󰂩", "", "󰣇" } -- Example of nerd font icon tags
 
 -- Font for the status bar (use "fc-list" to see available fonts)
-local bar_font = "Iosevka Nerd Font Mono:size=11"
+local bar_font = "JetBrainsMono Nerd Font Propo:style=Regular:size=11"
 
 -- Define your blocks
 -- Similar to widgets in qtile, or dwmblocks
 local blocks = {
     oxwm.bar.block.ram({
-        format = "Ram: {percent} %",
+        format = "Ram: {percent}%",
         interval = 5,
         color = colors.light_blue,
         underline = true,
+	font = ACES04,
     }),
     oxwm.bar.block.static({
         text = "│",
@@ -76,6 +78,7 @@ local blocks = {
         interval = 999999999,
         color = colors.light_blue,
         underline = true,
+	font = ACES04,
     }),
     oxwm.bar.block.static({
         text = "│",
@@ -89,6 +92,7 @@ local blocks = {
         interval = 1,
         color = colors.light_blue,
         underline = true,
+	font = ACES04,
     }),
     -- Uncomment to add battery status (useful for laptops)
     oxwm.bar.block.battery({
@@ -179,6 +183,7 @@ oxwm.rule.add({ instance = "gimp", floating = true })
 -- oxwm.rule.add({ class = "firefox", title = "Library", floating = true })
 oxwm.rule.add({ class = "steam", tag = 2 })
 oxwm.rule.add({ class = "vlc", tag = 3 })
+oxwm.rule.add({ class = "Discord", tag = 5 })
 -- oxwm.rule.add({ instance = "mpv", floating = true })
 
 -- To find window properties, use xprop and click on the window
@@ -188,7 +193,7 @@ oxwm.rule.add({ class = "vlc", tag = 3 })
 -- Status Bar Configuration
 -------------------------------------------------------------------------------
 -- Font configuration
-oxwm.bar.set_font("JetBrainsMono Nerd Font Propo:size=12")
+oxwm.bar.set_font("ACES04:size=12")
 
 -- Position configuration (top/bottom, top is default)
 -- oxwm.bar.set_position("bottom")
@@ -373,7 +378,7 @@ oxwm.key.chord({
 -- Uncomment and modify these examples, or add your own
 
 -- oxwm.autostart("picom")
-oxwm.autostart("sh ~/.fehbg &")
+oxwm.autostart("xwallpaper --zoom /home/awacs/Pictures/Wallpapers/dune-wars.jpg")
 oxwm.autostart("dunst")
 --oxwm.autostart("XCURSOR")
 oxwm.autostart("/usr/lib/polkit-kde-authentication-agent-1")
