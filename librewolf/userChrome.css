@@ -1,0 +1,27 @@
+#TabsToolbar { 
+    display: none !important;
+    visibility: collapse !important;
+    }
+#sidebar-panel-header { display: none !important; }
+
+#sidebar-box { 
+    padding-inline-start: 0px !important;
+    border: none !important;
+    outline: none !important;
+}
+
+#sidebar-box #sidebar {
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+}
+
+#sidebar-splitter {
+  border: 0 !important;
+  opacity: 0 !important;
+}
+
+* {
+    border-radius: 0px !important;
+}
