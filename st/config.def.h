@@ -6,9 +6,12 @@
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
 /*static char *font = "JetBrains Mono Nerd Font:pixelsize=24:antialias=true:autohint=true";*/
-static char *font = "Iosevka Term:pixelsize=24:antialias=true:autohint=true";
+static char *font = "Iosevka Nerd Font:pixelsize=20:antialias=true:style=Regular:autohint=true";
+static char *boldFont = "Iosevka Nerd Font:pixelsize=20:antialias=true:style=Bold:autohint=true";
+static char *italicFont = "Iosevka Nerd Font:pixelsize=20:antialias=true:style=Italic:autohint=true";
+static char *boldItalicFont = "Iosevka Nerd Font:pixelsize=20:antialias=true:style=Bold Italic:autohint=true";
 
-static int borderpx = 2;
+static int borderpx = 10;
 
 /*
  * What program is execed by st depends of these precedence rules:
@@ -100,33 +103,33 @@ float alpha = 0.8;
 
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
-	/* 8 normal colors */
-	"#01060E",
-	"#EA6C73",
-	"#91B362",
-	"#F9AF4F",
-	"#53BDFA",
-	"#FAE994",
-	"#90E1C6",
-	"gray90",
+    /* 8 normal colors */
+    "#15161e", /* Black */
+    "#f7768e", /* Red */
+    "#9ece6a", /* Green */
+    "#e0af68", /* Yellow */
+    "#7aa2f7", /* Blue */
+    "#bb9af7", /* Magenta */
+    "#7dcfff", /* Cyan */
+    "#a9b1d6", /* White */
 
-	/* 8 bright colors */
-	"#686868",
-	"#F07178",
-	"#8bcf5d",
-	"#FFB454",
-	"#59C2FF",
-	"#FFEE99",
-	"#95E6CB",
-	"white",
+    /* 8 bright colors */
+    "#414868", /* Bright Black */
+    "#ff7a93", /* Bright Red */
+    "#b9f27c", /* Bright Green */
+    "#ff9e64", /* Bright Yellow */
+    "#7da6ff", /* Bright Blue */
+    "#bb9af7", /* Bright Magenta */
+    "#7dcfff", /* Bright Cyan */
+    "#c0caf5", /* Bright White */
 
 	[255] = 0,
 
 	/* more colors can be added after 255 to use with DefaultXX */
 	"#cccccc",
 	"#555555",
-	"gray90", /* default foreground colour */
-	"black", /* default background colour */
+	"#c0caf5", /* default foreground colour */
+	"#1a1b26", /* default background colour */
 };
 
 /*
@@ -179,14 +182,11 @@ static uint forcemousemod = ShiftMask;
  * Beware that overloading Button1 will disable the selection.
  */
 static MouseShortcut mshortcuts[] = {
-	/* mask                 button   function        argument       release */
-	{ ShiftMask,            Button4, kscrollup,      {.i = 1} },
-	{ ShiftMask,            Button5, kscrolldown,    {.i = 1} },
+	{ XK_ANY_MOD,           Button4, kscrollup,      {.i = 1} },
+	{ XK_ANY_MOD,           Button5, kscrolldown,    {.i = 1} },
 	{ XK_ANY_MOD,           Button2, selpaste,       {.i = 0},      1 },
 	{ ShiftMask,            Button4, ttysend,        {.s = "\033[5;2~"} },
-	{ XK_ANY_MOD,           Button4, ttysend,        {.s = "\031"} },
 	{ ShiftMask,            Button5, ttysend,        {.s = "\033[6;2~"} },
-	{ XK_ANY_MOD,           Button5, ttysend,        {.s = "\005"} },
 };
 
 /* Internal keyboard shortcuts. */
@@ -207,8 +207,6 @@ static Shortcut shortcuts[] = {
 	{ TERMMOD,              XK_Y,           selpaste,       {.i =  0} },
 	{ ShiftMask,            XK_Insert,      selpaste,       {.i =  0} },
 	{ TERMMOD,              XK_Num_Lock,    numlock,        {.i =  0} },
-	{ ShiftMask,            XK_Page_Up,     kscrollup,      {.i = -1} },
-    { ShiftMask,            XK_Page_Down,   kscrolldown,    {.i = -1} },
 };
 
 /*

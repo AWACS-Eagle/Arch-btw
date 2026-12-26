@@ -6,10 +6,10 @@
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
 /*static char *font = "JetBrains Mono Nerd Font:pixelsize=24:antialias=true:autohint=true";*/
-static char *font = "Iosevka Nerd Font:pixelsize=18:antialias=true:style=Regular:autohint=true";
-static char *boldFont = "Iosevka Nerd Font:pixelsize=18:antialias=true:style=Bold:autohint=true";
-static char *italicFont = "Iosevka Nerd Font:pixelsize=18:antialias=true:style=Italic:autohint=true";
-static char *boldItalicFont = "Iosevka Nerd Font:pixelsize=18:antialias=true:style=Bold Italic:autohint=true";
+static char *font = "Iosevka Nerd Font:pixelsize=20:antialias=true:style=Regular:autohint=true";
+static char *boldFont = "Iosevka Nerd Font:pixelsize=20:antialias=true:style=Bold:autohint=true";
+static char *italicFont = "Iosevka Nerd Font:pixelsize=20:antialias=true:style=Italic:autohint=true";
+static char *boldItalicFont = "Iosevka Nerd Font:pixelsize=20:antialias=true:style=Bold Italic:autohint=true";
 
 static int borderpx = 10;
 
