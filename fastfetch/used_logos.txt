@@ -1,0 +1,2 @@
+slayer_symbol.png
+slayer-symbol.png

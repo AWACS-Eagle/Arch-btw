@@ -1,0 +1,85 @@
+{
+  "layer": "bottom",
+//  "margin-top": 10,
+//  "margin-left": 400,
+//  "margin-right": 400,
+  "modules-left": [
+    "ext/workspaces",
+    "custom/sep",
+    "mango/layout"
+//    "dwl/window#layout",
+//    "dwl/window#title"
+  ],
+  "modules-right": [
+    "custom/sep",
+    "memory",
+    "custom/sep",
+    "custom/brag",
+    "custom/sep",
+    "clock",
+    "custom/sep"
+  ],
+
+  "clock": {
+    "format": "{:%d-%a %H:%M}"
+  },
+  "memory": {
+    "format": "RAM: {percentage}%",
+    "interval": 1
+  },
+  "custom/brag": {
+      "format": "Arch-btw {}",
+      "exec": "uname -r | cut -d- -f1"
+  },
+  "battery": {
+    "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "Bat: {capacity}% {icon} {time}",
+    "format-plugged": "{capacity}% ",
+    "format-alt": "Bat {capacity}%",
+    "format-time": "{H}:{M}",
+    "format-icons": ["", "", "", "", ""]
+  },
+  "network": {
+    "format": "Online",
+    "format-disconnected": "Disconnected ⚠"
+  },
+  "ext/workspaces": {
+    "format": "<span font_family='JetBrains Mono Nerd Font Mono' font_size='20pt'>{icon}</span>",
+    "ignore-hidden": false,
+    "on-click": "activate",
+    "format-icons": {
+	"1": "",
+	"2": "",
+	"3": "󰕼",
+	"4": "",
+	"5": "󰙯",
+	"6": "",
+	"7": "󰂩",
+	"8": "",
+	"9": "󰣇"
+    }
+  },
+//  "dwl/tags": {
+//    "num-tags": 5
+//  },
+  "dwl/window#layout": {
+    "format": "[{layout}]"
+  },
+  "mango/layout": {
+    "format": "[{layout}]"
+  },
+  "dwl/window#title": {
+    "format": "{title}"
+  },
+  "dwl/window": {
+    "format": "{title}"
+  },
+  "custom/sep": {
+    "format": "|",
+    "interval": 0
+  }
+}
