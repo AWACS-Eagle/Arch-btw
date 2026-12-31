@@ -29,19 +29,19 @@ local terminal = "st"
 -- local colors = require("colors.lua") and make colors.lua a file
 -- in the ~/.config/oxwm directory
 local colors = {
-    fg = "#bbbbbb",
-    red = "#f7768e",
-    bg = "#1a1b26",
-    storm_bg = "#24283b",
-    cyan = "#0db9d7",
-    green = "#9ece6a",
-    lavender = "#a9b1d6",
-    light_blue = "#7aa2f7",
-    grey = "#bbbbbb",
-    blue = "#6dade3",
-    purple = "#ad8ee6",
-    ace_blue = "#8ba5c7",
-    no = "#bbbbbbaa",
+	fg = "#bbbbbb",
+	red = "#f7768e",
+	bg = "#1a1b26",
+	storm_bg = "#24283b",
+	cyan = "#0db9d7",
+	green = "#9ece6a",
+	lavender = "#a9b1d6",
+	light_blue = "#7aa2f7",
+	grey = "#bbbbbb",
+	blue = "#6dade3",
+	purple = "#ad8ee6",
+	ace_blue = "#8ba5c7",
+	no = "#bbbbbbaa",
 }
 
 -- Workspace tags - can be numbers, names, or icons (requires a Nerd Font)
@@ -59,54 +59,54 @@ local bar_font = "JetBrainsMono Nerd Font Propo:style=Regular:size=11"
 -- Define your blocks
 -- Similar to widgets in qtile, or dwmblocks
 local blocks = {
-    oxwm.bar.block.ram({
-        format = "Ram: {percent}%",
-        interval = 5,
-        color = colors.light_blue,
-        underline = true,
-	font = ACES04,
-    }),
-    oxwm.bar.block.static({
-        text = "│",
-        interval = 999999999,
-        color = colors.ace_blue,
-        underline = false,
-    }),
-    oxwm.bar.block.shell({
-        format = "{} Arch-btw",
-        command = "uname -r | cut -d- -f1",
-        interval = 999999999,
-        color = colors.light_blue,
-        underline = true,
-	font = ACES04,
-    }),
-    oxwm.bar.block.static({
-        text = "│",
-        interval = 999999999,
-        color = colors.ace_blue,
-        underline = false,
-    }),
-    oxwm.bar.block.datetime({
-        format = "{}",
-        date_format = "%a, %b %d - %H:%M",
-        interval = 1,
-        color = colors.light_blue,
-        underline = true,
-	font = ACES04,
-    }),
-    -- Uncomment to add battery status (useful for laptops)
-    oxwm.bar.block.battery({
-        format = "Bat: {}%",
-        charging = "⚡ Bat: {}%",
-        discharging = "- Bat: {}%",
-        full = "✓ Bat: {}%",
-        interval = 30,
-        color = colors.green,
-        underline = true,
-        -- click: run a command when the block is clicked
-        -- click = "alacritty -e btop",
-        -- click = { command = "bluetui", floating = true },
-    }),
+	oxwm.bar.block.ram({
+		format = "Ram: {percent}%",
+		interval = 5,
+		color = colors.light_blue,
+		underline = true,
+		font = ACES04,
+	}),
+	oxwm.bar.block.static({
+		text = "│",
+		interval = 999999999,
+		color = colors.ace_blue,
+		underline = false,
+	}),
+	oxwm.bar.block.shell({
+		format = "{} Arch-btw",
+		command = "uname -r | cut -d- -f1",
+		interval = 999999999,
+		color = colors.light_blue,
+		underline = true,
+		font = ACES04,
+	}),
+	oxwm.bar.block.static({
+		text = "│",
+		interval = 999999999,
+		color = colors.ace_blue,
+		underline = false,
+	}),
+	oxwm.bar.block.datetime({
+		format = "{}",
+		date_format = "%a, %b %d - %H:%M",
+		interval = 1,
+		color = colors.light_blue,
+		underline = true,
+		font = ACES04,
+	}),
+	-- Uncomment to add battery status (useful for laptops)
+	oxwm.bar.block.battery({
+		format = "Bat: {}%",
+		charging = "⚡ Bat: {}%",
+		discharging = "- Bat: {}%",
+		full = "✓ Bat: {}%",
+		interval = 30,
+		color = colors.green,
+		underline = true,
+		-- click: run a command when the block is clicked
+		-- click = "alacritty -e btop",
+		-- click = { command = "bluetui", floating = true },
+	}),
 };
 
 -------------------------------------------------------------------------------
@@ -178,7 +178,7 @@ oxwm.gaps.set_outer(15, 15)
 -- - Configure window behavior based on title or class
 
 -- Examples (uncomment to use):
-oxwm.rule.add({ instance = "gimp", floating = true })
+-- oxwm.rule.add({ instance = "gimp", floating = true })
 -- oxwm.rule.add({ class = "Alacritty", tag = 9, focus = true })
 -- oxwm.rule.add({ class = "firefox", title = "Library", floating = true })
 oxwm.rule.add({ class = "steam", tag = 2 })
@@ -237,7 +237,8 @@ oxwm.key.bind({ modkey }, "Q", oxwm.spawn_terminal())
 -- Launch Dmenu
 oxwm.key.bind({ modkey }, "Space", oxwm.spawn({ "sh", "-c", "rofi -show drun" }))
 -- launch Rofi-Power-Menu
-oxwm.key.bind({ modkey, "Shift" }, "P", oxwm.spawn({ "sh", "-c", "rofi -show power-menu -modi power-menu:/home/awacs/.local/bin/rofi-power-menu" }))
+oxwm.key.bind({ modkey, "Shift" }, "P",
+	oxwm.spawn({ "sh", "-c", "rofi -show power-menu -modi power-menu:/home/awacs/.local/bin/rofi-power-menu" }))
 -- Launch Rofi-Wifi-Menu
 oxwm.key.bind({ modkey, "Shift" }, "W", oxwm.spawn({ "sh", "-c", "cd rofi-wifi-menu; zsh './rofi-wifi-menu.sh'" }))
 -- Copy screenshot to clipboard
@@ -359,7 +360,7 @@ oxwm.key.bind({ modkey, "Control", "Shift" }, "9", oxwm.tag.toggletag(8))
 -- oxwm.key.bind({ modkey, "Control", "Shift" }, "minus", oxwm.tag.toggletag(10))
 -- oxwm.key.bind({ modkey, "Control", "Shift" }, "equal", oxwm.tag.toggletag(11))
 -- in ~/.config/oxwm/config.lua
-  
+
 -------------------------------------------------------------------------------
 -- Advanced: Keychords
 -------------------------------------------------------------------------------
@@ -367,8 +368,8 @@ oxwm.key.bind({ modkey, "Control", "Shift" }, "9", oxwm.tag.toggletag(8))
 -- Format: {{modifiers}, key1}, {{modifiers}, key2}, ...
 -- Example: Press Mod4+Space, then release and press T to spawn a terminal
 oxwm.key.chord({
-    { { modkey }, "Space" },
-    { {},         "T" }
+	{ { modkey }, "Space" },
+	{ {},         "T" }
 }, oxwm.spawn_terminal())
 
 -------------------------------------------------------------------------------
